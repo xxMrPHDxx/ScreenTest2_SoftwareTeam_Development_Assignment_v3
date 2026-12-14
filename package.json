@@ -1,0 +1,19 @@
+{
+  "name": "workstation-package-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive mock workstation package console for MES 10 and MES 11.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/packages.test.mjs tests/app.e2e.test.mjs",
+    "test:unit": "node --test tests/packages.test.mjs",
+    "test:e2e": "node --test tests/app.e2e.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Mock workstation package console for viewing MES 10 and MES 11 packages, scanning ICN labels, and requesting package actions."
+    />
+    <title>Workstation Package Console</title>
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="workstation-bar">
+        <h1 class="workstation-heading">
+          <span class="workstation-label">Workstation:</span>
+          <span id="active-mes-label">MES 10</span>
+        </h1>
+
+        <div class="mes-switch" role="group" aria-label="Select MES">
+          <button class="mes-option" type="button" data-mes="MES 10" aria-pressed="true">MES 10</button>
+          <button class="mes-option" type="button" data-mes="MES 11" aria-pressed="false">MES 11</button>
+        </div>
+
+        <p class="mock-note">Mock data — no MES connection</p>
+      </header>
+
+      <main>
+        <section class="action-bar" aria-label="Package actions">
+          <button id="scan-label-button" class="btn btn--primary" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            Scan Label
+          </button>
+
+          <button id="create-package-button" class="btn" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Create Package
+          </button>
+
+          <button id="scan-layer-button" class="btn" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M19 8v8" />
+            </svg>
+            Scan Layer
+          </button>
+        </section>
+
+        <section class="scan-area" aria-label="Scan ICN label">
+          <form id="scan-form" class="scan-bar" novalidate>
+            <svg class="scan-bar-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 5v14M8 5v14M11 5v10M14 5v14M18 5v14M21 5v10" />
+            </svg>
+            <label class="visually-hidden" for="scan-input">ICN label</label>
+            <input
+              id="scan-input"
+              class="scan-input"
+              name="icn"
+              type="text"
+              placeholder="Scan ICN label to start."
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              autofocus
+              aria-describedby="scan-error"
+            />
+            <span class="scan-enter-hint" aria-hidden="true"><kbd>Enter</kbd> to submit</span>
+            <button class="visually-hidden" type="submit" tabindex="-1">Submit ICN label</button>
+          </form>
+          <p id="scan-error" class="scan-error" role="alert" hidden></p>
+        </section>
+
+        <section class="packages-panel" aria-labelledby="packages-heading">
+          <header class="packages-header">
+            <h2 id="packages-heading">Packages</h2>
+            <p id="packages-summary" class="packages-count" aria-live="polite"></p>
+          </header>
+          <div id="packages-grid" class="packages-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="scan-result-dialog" class="dialog" aria-labelledby="scan-dialog-title">
+      <div class="dialog-inner">
+        <p class="dialog-kicker">Scan result</p>
+        <h2 id="scan-dialog-title">ICN label scanned</h2>
+        <p class="scan-caption">Entered value</p>
+        <p id="scan-result-value" class="scan-value"></p>
+        <p class="dialog-note">
+          No MES lookup is performed in this prototype. Closing this popup clears the input for the next scan.
+        </p>
+        <form method="dialog" class="dialog-actions">
+          <button class="btn btn--primary" type="submit" autofocus>Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="create-package-dialog" class="dialog" aria-labelledby="create-dialog-title">
+      <div class="dialog-inner">
+        <p class="dialog-kicker">Action requested</p>
+        <h2 id="create-dialog-title">Create Package requested</h2>
+        <p>No package was created. This prototype records the request only; MES integration is out of scope.</p>
+        <form method="dialog" class="dialog-actions">
+          <button class="btn btn--primary" type="submit" autofocus>Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="scan-layer-dialog" class="dialog" aria-labelledby="layer-dialog-title">
+      <div class="dialog-inner">
+        <p class="dialog-kicker">Action requested</p>
+        <h2 id="layer-dialog-title">Scan Layer requested</h2>
+        <p>No layer transaction was started. This prototype records the request only; MES integration is out of scope.</p>
+        <form method="dialog" class="dialog-actions">
+          <button class="btn btn--primary" type="submit" autofocus>Close</button>
+        </form>
+      </div>
+    </dialog>
+  </body>
+</html>
